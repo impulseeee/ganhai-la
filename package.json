@@ -1,0 +1,21 @@
+{
+  "name": "ganhai-la",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "build": "vite build --base=./ && node tools/package.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort",
+    "test": "node --test",
+    "predev": "npm run build"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "vite": "^7.2.0"
+  }
+}

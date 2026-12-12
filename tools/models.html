@@ -1,0 +1,18 @@
+<base href="/"><title>Model render</title><body style="margin:0;background: #2acaca">
+<script type="module">
+import * as T from 'three'
+import {loadModels,orient} from '/src/material.js'
+const models=await loadModels()
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})
+renderer.setSize(1600,1200)
+document.body.append(renderer.domElement)
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-4,4,3,-3,.01,20)
+camera.position.z=10
+models.forEach((m,i)=>{
+ orient(m,i,1,1)
+ m.position.set(i%4*2-3,2-Math.floor(i/4)*2,0)
+ scene.add(m)
+})
+renderer.render(scene,camera)
+window.sheet=renderer.domElement.toDataURL('image/png')
+</script>

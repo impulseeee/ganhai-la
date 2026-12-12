@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ffda99">
+<title>赶海啦！ · 海滩三消</title>
+<link rel="icon" href="./art/star.webp">
+<link rel="preload" href="./art/toys.webp" as="image">
+  <script type="module" crossorigin src="./assets/index-fowaTljY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DTgZjD-v.css">
+</head>
+<body>
+<main id="game" aria-label="赶海啦！">
+  <img class="logo" src="./art/logo.webp" alt="赶海啦！" draggable="false">
+  <div id="pool" aria-label="点击小动物收集，滑动翻找" role="application">
+    <div class="ripples" aria-hidden="true"></div><canvas></canvas>
+  </div>
+  <header class="level">
+    <h1 id="stage" data-text="第 1 关">第 1 关</h1>
+    <div id="meter" role="progressbar" aria-label="已消除组数" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+      <div class="track"><div id="fill"></div></div>
+      <img src="./art/star.webp" alt="">
+      <span id="count">0 / 8</span>
+    </div>
+  </header>
+  <nav aria-label="游戏设置">
+    <button id="sound" class="round" type="button" title="关闭音效" aria-label="关闭音效">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M3 19q0-4 4-4h5l9-7q5-4 5 2v28q0 6-5 2l-9-7H7q-4 0-4-4Z"/>
+        <g fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round"><path class="wave" d="M32 16q7 8 0 16M38 10q13 14 0 28"/><path class="cross" d="m32 18 11 12m0-12L32 30"/></g>
+      </svg>
+    </button>
+    <button id="pause" class="round" aria-label="暂停游戏" title="暂停游戏"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="9" y="6.5" width="11.5" height="35" rx="5.75"/><rect x="27.5" y="6.5" width="11.5" height="35" rx="5.75"/></svg></button>
+  </nav>
+  <div class="dock">
+    <div id="tray" aria-label="收集槽，共七格"><div class="inset" role="list"></div></div>
+    <div class="powers">
+      <button class="action blue" id="undo" title="将最近收集的一件放回水盆">
+        <svg viewBox="0 0 64 60" aria-hidden="true"><path fill="currentColor" d="M24 5Q28 2 28 8V14H37C69 14 70 55 39 56C31 56 30 44 38 44C54 44 52 26 38 26H28V33Q28 39 23 36L6 24Q1 21 6 17Z"/></svg><span>撤回</span><b>3</b>
+      </button>
+      <button class="action gold" id="shuffle" title="重新排列水盆里的物品">
+        <svg viewBox="0 0 68 60" aria-hidden="true"><g stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round"><path d="M7 13H11Q19 13 25 22 M42 39Q47 47 54 47 M7 47H11C31 47 32 13 52 13H56"/></g><path fill="currentColor" d="M50 3Q50 0 54 3L65 11Q68 13 65 16L54 24Q50 27 50 23ZM50 37Q50 34 54 37L65 45Q68 47 65 50L54 58Q50 61 50 57Z"/></svg><span>打乱</span><b>3</b>
+      </button>
+      <button class="action green" id="magnet" title="优先凑齐收集槽中的一组">
+        <img src="./art/magnet.webp" alt=""><span>吸取</span><b>3</b>
+      </button>
+    </div>
+  </div>
+</main>
+<div id="effects" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<dialog aria-labelledby="dialog-title" id="modal"></dialog>
+</body>
+</html>
